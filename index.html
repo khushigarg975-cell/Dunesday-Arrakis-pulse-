@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Arrakis Pulse | Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="logo" href="#home"
+          ><svg viewBox="0 0 60 40" width="41" aria-hidden="true">
+            <path
+              stroke="currentColor"
+              fill="none"
+              stroke-width="4"
+              d="M2 35 27 4h5l26 31H2Zm11 0 17-21 16 21M24 35l6-8 6 8"
+            />
+            <circle cx="49" cy="9" r="6" fill="currentColor" /></svg
+          >Arrakis Pulse</a
+        >
+        <span id="viewName">Dashboard</span>
+        <div class="flight">
+          <span class="flag"><i></i>Simulation</span><span id="time">00:00</span
+          ><button id="restart" title="Reset mission and water" aria-label="Reset mission and water">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 10a8.5 8.5 0 1 1 1 7 M4 4v6h6" />
+            </svg></button
+          ><button id="launch">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 20 12 6 20Z" /></svg>
+            Start mission
+          </button>
+        </div>
+      </header>
+      <nav id="tabs" aria-label="Modules">
+        <a href="#home"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg
+          ><span>Dashboard</span></a
+        ><a href="#worm"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 6 9 3l6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15" /></svg
+          ><span>Mining</span></a
+        ><a href="#water" data-go="water"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2Q5 10 5 14a7 7 0 0 0 14 0Q19 10 12 2Zm-3 12q0 3 3 3" /></svg
+          ><span>Water</span></a
+        ><a href="#fin"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 3h14v18H6q-2 0-2-2V5q0-2 2-2M8 3v18M11 8h6m-6 4h4" /></svg
+          ><span>Ledger</span></a
+        >
+        <button id="help">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.2"
+            /></svg
+          ><span>Guide</span>
+        </button>
+      </nav>
+      <main id="home" aria-label="Dashboard">
+        <div class="metrics">
+          <a href="#fin"
+            ><div>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 17 8 6 17 4 22 13 16 20 7 20Z M8 6 12 13 17 4 M3 17 12 13 16 20M12 13H22" />
+              </svg>
+              Spice stock
+            </div>
+            <strong id="stock"></strong><small id="stockNote"></small
+            ><svg id="oreChart" viewBox="0 0 82 56" aria-hidden="true"></svg
+          ></a>
+          <a href="#water"
+            ><div>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2Q5 10 5 14a7 7 0 0 0 14 0Q19 10 12 2Zm-3 12q0 3 3 3" />
+              </svg>
+              Water reserves
+            </div>
+            <strong id="pr"></strong><small id="remaining"></small
+            ><svg id="waterChart" viewBox="0 0 82 56" aria-hidden="true"></svg
+          ></a>
+          <a href="#worm"
+            ><div>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 10a9 9 0 1 1-7-7M17 11a5 5 0 1 1-5-4M12 12l9-9" />
+              </svg>
+              Worm risk
+            </div>
+            <strong id="wormRisk"></strong><small id="riskNote"></small
+            ><svg id="riskChart" viewBox="0 0 82 56" aria-hidden="true"></svg
+          ></a>
+          <a href="#fin"
+            ><div>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2Q8 5 4 5v6q0 7 8 11 8-4 8-11V5q-4 0-8-3M12 8v5m0 3v.1" />
+              </svg>
+              Flagged sales
+            </div>
+            <strong id="flagged"></strong><small id="saleNote"></small
+            ><svg id="salesChart" viewBox="0 0 82 56" aria-hidden="true"></svg
+          ></a>
+        </div>
+        <div class="board">
+          <section class="panel mapPanel">
+            <div class="barhead">
+              <h2>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 6 9 3l6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15" />
+                </svg>
+                Sector map
+              </h2>
+              <button class="textButton" id="layers" aria-pressed="true">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+                </svg>
+                Risk zones</button
+              ><a href="#worm" aria-label="Open full mining view" title="Mining details"
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M7 5h12v12" /></svg
+              ></a>
+            </div>
+            <div id="mapHost"></div>
+            <div class="mapKey">
+              <span><i class="diamond"></i>Deposit</span><span><i class="dotworm"></i>Worm</span
+              ><span><i class="sensor"></i>Sensor</span><span><i class="route"></i>Route</span
+              ><b>45 × 30</b>
+            </div>
+          </section>
+          <section class="panel mission">
+            <div class="barhead">
+              <h2>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 1v6m0 10v6M1 12h6m10 0h6" />
+                </svg>
+                Mission
+              </h2>
+              <span id="phase" class="badge"></span>
+            </div>
+            <div class="panelbody">
+              <div class="targetLine">
+                <select id="pick" aria-label="Select mining site"></select
+                ><span id="rank"></span>
+              </div>
+              <div class="pair">
+                <div>Spice yield<b id="yield"></b></div>
+                <div>Route length<b id="length"></b></div>
+              </div>
+              <div class="timing">
+                <div>Time needed<b id="need"></b></div>
+                <div class="track"><i id="needBar"></i></div>
+                <div>Worm arrival<b id="window"></b></div>
+                <div class="track"><i id="arrivalBar"></i></div>
+              </div>
+              <button class="switch" id="decoy" role="switch" aria-checked="false">
+                <span
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 10a9 9 0 1 1-7-7M17 11a5 5 0 1 1-5-4M12 12l9-9" />
+                  </svg>
+                  Sensor chain</span
+                ><i></i>
+              </button>
+              <div id="prediction" role="status"></div>
+              <div id="progress"><i></i></div>
+            </div>
+          </section>
+          <section class="panel budget">
+            <div class="barhead">
+              <h2>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2Q5 10 5 14a7 7 0 0 0 14 0Q19 10 12 2Zm-3 12q0 3 3 3" />
+                </svg>
+                Water budget
+              </h2>
+              <a href="#water" aria-label="Open water details"
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M7 5h12v12" /></svg
+              ></a>
+            </div>
+            <div class="panelbody">
+              <div class="waterTotal">
+                <strong id="drawWater"></strong><span id="drawLabel">units planned</span>
+              </div>
+              <div class="track"><i id="demand"></i><s></s></div>
+              <div id="headroom"></div>
+              <button class="switch" id="conserve" role="switch" aria-checked="false">
+                <span>Conservation</span><i></i>
+              </button>
+            </div>
+          </section>
+          <section class="panel review">
+            <div class="barhead">
+              <h2>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2Q8 5 4 5v6q0 7 8 11 8-4 8-11V5q-4 0-8-3M12 8v5m0 3v.1" />
+                </svg>
+                Sales review
+              </h2>
+              <a href="#fin" aria-label="Open ledger"
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M7 5h12v12" /></svg
+              ></a>
+            </div>
+            <div id="queue"></div>
+          </section>
+          <section class="panel ranks">
+            <div class="barhead">
+              <h2>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 6h2m4 0h10M4 12h2m4 0h7M4 18h2m4 0h4" />
+                </svg>
+                Site ranking
+              </h2>
+              <a href="#worm" class="textButton"
+                >All 11 sites
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M7 5h12v12" /></svg
+              ></a>
+            </div>
+            <div class="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Priority</th>
+                    <th>Site</th>
+                    <th>Spice yield</th>
+                    <th>Worm risk</th>
+                    <th>Route cost</th>
+                    <th>Score</th>
+                  </tr>
+                </thead>
+                <tbody id="leaders"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel log">
+            <div class="barhead">
+              <h2>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M1 13h6l3-9 4 16 3-7h6" />
+                </svg>
+                Activity
+              </h2>
+              <span class="badge" id="eventCount"></span>
+            </div>
+            <ol id="events"></ol>
+          </section>
+        </div>
+      </main>
+      <dialog id="guide">
+        <div class="illustration"></div>
+        <div class="panelbody">
+          <div class="topline">
+            <h2>Mission guide</h2>
+            <button aria-label="Close guide" onclick="this.closest('dialog').close()">×</button>
+          </div>
+          <p>
+            Select a deposit on the map. Compare the worm arrival time with the time needed to mine and
+            return. Arm the sensor chain to divert worms, then start the mission.
+          </p>
+          <p>
+            Reserve 150 water units for emergencies. Conservation reduces cooling and harvesting demand.
+            The water budget excludes unexpected losses.
+          </p>
+          <p>
+            The ledger checks sales against mined stock. Select a flagged sale to review the reasons and
+            make a decision.
+          </p>
+          <small>Simulated data · Ridhima Singh, Khushi Garg, Krish Sharma and Ankush Singh</small>
+        </div>
+      </dialog>
+      <dialog id="reviewSale">
+        <div class="topline">
+          <h2 id="saleTitle"></h2>
+          <button aria-label="Close sale" onclick="this.closest('dialog').close()">×</button>
+        </div>
+        <div id="reviewData"></div>
+        <div class="actions" id="decisions">
+          <button>Approve</button><button>Investigate</button><button>Block</button>
+        </div>
+      </dialog>
+      <main id="worm" class="hide">
+        <div class="heading">
+          <h1>Mining <em>operations</em></h1>
+          <label>Mission site<select id="target"></select></label>
+        </div>
+        <div id="alert" role="alert"></div>
+        <div class="grid">
+          <div>
+            <div class="topline">
+              <h2>Sensor map</h2>
+              <span class="mono">11 sites &nbsp; / &nbsp; 12 sensors</span>
+            </div>
+            <div id="fullMap">
+              <canvas
+                id="cv"
+                width="720"
+                height="480"
+                aria-label="Spice sites and worm estimates. Select a site on the map or use the mission site menu."
+              ></canvas>
+            </div>
+            <div class="legend">
+              <b>Risk</b><span>● Low</span><span>● Medium</span><span>● High</span><span>● Extreme</span
+              ><b>W &nbsp;Worm</b><b>S &nbsp;Sensor</b><b class="teal">━ Route</b>
+            </div>
+            <details>
+              <summary>Map guide</summary>
+              <p>
+                Select a deposit to inspect its route. The rings mark high and extreme risk around each
+                estimated worm position. A green sensor attracts worms until the next sensor takes over.
+                The amber outline marks the mission site.
+              </p>
+            </details>
+          </div>
+          <div class="side">
+            <div class="actions">
+              <button id="bs" class="primary">Start mission</button
+              ><button id="bd">Arm sensor chain</button><button id="br">Reset</button>
+            </div>
+            <div id="st" class="note" role="status"></div>
+            <div class="topline"><h2 id="tt">Top site</h2></div>
+            <div id="top"></div>
+            <aside id="insp" class="hide">
+              <button id="ix" aria-label="Close inspection">×</button>
+              <div id="ib"></div>
+              <div class="actions">
+                <button class="primary" id="im">Choose this site</button
+                ><button id="ir">Show route</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+        <div class="section">
+          <h2>Site ranking</h2>
+          <p>
+            Score = spice × (1 − worm risk) ÷ route cost. Soft sand and worm exposure increase the cost
+            of each step.
+          </p>
+          <div class="tw"><table id="tb"></table></div>
+          <div id="rt"></div>
+        </div>
+        <div class="g2 section">
+          <div>
+            <h2>Spice per site</h2>
+            <div id="c1"></div>
+          </div>
+          <div>
+            <h2>Worm risk by priority</h2>
+            <div id="c2"></div>
+          </div>
+        </div>
+      </main>
+      <main id="fin" class="hide">
+        <div class="heading">
+          <h1>Spice <em>ledger</em></h1>
+          <button class="primary" id="newSale">+ New sale</button>
+        </div>
+        <div id="fc" class="tiles"></div>
+        <div class="topline">
+          <div>
+            <strong id="banner" role="alert">Integrity check failed</strong>
+            <div id="fm"></div>
+          </div>
+          <div class="actions">
+            <button id="tam">Edit record 2</button><button id="fr">Reset ledger</button>
+          </div>
+        </div>
+        <div class="tw"><table id="ft"></table></div>
+        <details>
+          <summary>How scores and decisions work</summary>
+          <p>
+            The ledger adds 0.3 × (50 − trust) to the risk score. A score of 40 triggers review and 70
+            triggers a block recommendation. Orders above available stock always trigger at least a
+            review. Choose an action to override the recommendation. Each confirmed block costs the
+            seller 10 trust points.
+          </p>
+        </details>
+        <div class="section">
+          <h2>Seller trust</h2>
+          <div id="fs" class="tiles"></div>
+        </div>
+        <dialog id="sale">
+          <form id="saleForm">
+            <div class="topline">
+              <h2>New sale</h2>
+              <button type="button" id="cancel" aria-label="Close">×</button>
+            </div>
+            <label>Seller<select id="as"></select></label><label>Buyer<select id="ab"></select></label>
+            <div class="g2">
+              <label>Spice units<input id="aq" type="number" min="1" value="700" required /></label
+              ><label>Price per unit<input id="ap" type="number" min="1" value="10" required /></label>
+            </div>
+            <label>Time<input id="at" type="time" value="12:00" required /></label
+            ><button class="primary" id="add">Record sale</button>
+          </form>
+        </dialog>
+      </main>
+      <main id="water" class="hide">
+        <div class="heading">
+          <h1>Water <em>reserves</em></h1>
+          <label>Forecast for<select id="wsel"></select></label>
+        </div>
+        <div id="wal" class="hide" role="alert">
+          Unexplained water loss. Inspect the supply line and reduce nonessential use.
+        </div>
+        <div class="grid">
+          <div>
+            <div class="topline">
+              <h2>Shared tank</h2>
+              <div class="actions">
+                <span id="ws" class="hide chip">Leak</span><span id="wb" class="chip"></span>
+              </div>
+            </div>
+            <div class="tank">
+              <div id="wf">
+                <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+                  <path
+                    fill="#499e9f"
+                    opacity=".6"
+                    d="M0 28q75-38 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V60H0Z"
+                  />
+                  <path
+                    fill="#8cc7bc"
+                    d="M0 36q75 21 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V60H0Z"
+                  />
+                </svg>
+              </div>
+              <div id="wl"></div>
+              <div id="wn"></div>
+              <div class="floor mono">150 units reserved for crew &amp; emergencies</div>
+            </div>
+            <div class="actions waterbuttons">
+              <button class="primary" id="wc">Run a cycle</button><button id="wk">Simulate leak</button
+              ><button id="wm">Conserve water</button><button id="wr">Reset</button>
+            </div>
+            <div id="wg" role="status"></div>
+            <h3>Recommendations</h3>
+            <ul id="wt"></ul>
+          </div>
+          <div class="side">
+            <div class="topline">
+              <h2 id="wsn"></h2>
+              <span id="wty"></span>
+            </div>
+            <dl>
+              <dt id="wlt"></dt>
+              <dd id="wlc"></dd>
+              <dt>Estimated daily use</dt>
+              <dd id="wday"></dd>
+            </dl>
+            <h3>Water per cycle</h3>
+            <dl id="wd"></dl>
+            <h3>Terrain and risk</h3>
+            <dl id="wx"></dl>
+          </div>
+        </div>
+        <div class="section">
+          <h2>Daily demand by site</h2>
+          <p>Each estimate assumes ten working cycles. Select a row to compare forecasts.</p>
+          <div id="wg2"></div>
+        </div>
+      </main>
+    </div>
+    <div id="cm" class="hide">
+      <div id="cmi"></div>
+      <button id="cm1"></button><button id="cm2">Show route</button>
+    </div>
+    <script src="script.js"></script>
+    <script src="fraud.js"></script>
+    <script src="water.js"></script>
+    <script src="controls.js"></script>
+  </body>
+</html>
